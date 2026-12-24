@@ -14,15 +14,16 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 16px;
     background-color: #ecf0f1;
 }
 
 .content {
     background-color: #fff;
     border-radius: 15px;
-    width: 960px;
-    height: 50%;
+    width: min(960px, calc(100% - 32px));
+    min-height: 520px;
     justify-content: space-between;
     align-items: center;
     position: relative;
@@ -44,7 +45,6 @@ body {
 .title {
     font-size: 28px;
     font-weight: bold;
-    text-transform: capitalize;
 }
 
 .title-primary {
@@ -74,7 +74,8 @@ body {
     text-transform: uppercase;
     color: #fff;
     font-size: 10px;
-    padding: 10px 50px;
+    padding: 10px 16px;
+    white-space: nowrap;
     cursor: pointer;
     font-weight: bold;
     width: 150px;
@@ -220,176 +221,303 @@ input:-webkit-autofill {
 
 
 
-.sign-in-js .first-content .first-column {
-    z-index: -1;
+.message {
+    min-height: 20px;
+    margin-top: 8px;
+    font-size: 13px;
+    text-align: center;
+    color: #2f7564;
 }
 
-.sign-in-js .second-content .second-column {
-    z-index: 11;
+.message.error {
+    color: #b3372f;
 }
 
-.sign-in-js .second-content .first-column {
-    z-index: 13;
+.btn:disabled {
+    opacity: .6;
+    cursor: wait;
 }
 
-.sign-in-js .content::before {
-    left: 60%;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-    animation: slidein 1.3s;
-    /*MODIFIQUEI DE 3s PARA 1.3s*/
-
-    z-index: 12;
+a:focus-visible,
+button:focus-visible,
+.label-input:focus-within {
+    outline: 2px solid #2f7564;
+    outline-offset: 2px;
 }
 
-.sign-up-js .content::before {
-    animation: slideout 1.3s;
-    /*MODIFIQUEI DE 3s PARA 1.3s*/
-
-    z-index: 12;
+.simple-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
-.sign-up-js .second-content .first-column,
-.sign-up-js .second-content .second-column {
-    z-index: -1;
+.simple-page .form {
+    width: 100%;
+    max-width: 350px;
+    margin-top: 16px;
 }
 
-.sign-up-js .first-content .second-column {
-    z-index: 11;
-}
+/* Troca de painéis: somente no desktop */
+@media screen and (min-width: 769px) {
+    .sign-in-js .first-content .first-column {
+        z-index: -1;
+    }
 
-.sign-up-js .first-content .first-column {
-    z-index: 13;
-}
+    .sign-in-js .second-content .second-column {
+        z-index: 11;
+    }
 
+    .sign-in-js .second-content .first-column {
+        z-index: 13;
+    }
 
-/* DESLOCAMENTO CONTEÚDO ATRÁS DO CONTENT:BEFORE*/
-.sign-in-js .first-content .second-column {
+    .sign-in-js .content::before {
+        left: 60%;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 15px;
+        border-bottom-right-radius: 15px;
+        animation: slidein 1.3s;
+        /*MODIFIQUEI DE 3s PARA 1.3s*/
 
-    z-index: -1;
-    position: relative;
-    animation: deslocamentoEsq 1.3s;
-    /*MODIFIQUEI DE 3s PARA 1.3s*/
-}
-
-.sign-up-js .second-content .second-column {
-    position: relative;
-    z-index: -1;
-    animation: deslocamentoDir 1.3s;
-    /*MODIFIQUEI DE 3s PARA 1.3s*/
-}
-
-/*ANIMAÇÃOO CSS PARA O CONTEÚDO*/
-
-@keyframes deslocamentoEsq {
-
-    from {
-        left: 0;
-        opacity: 1;
         z-index: 12;
     }
 
-    25% {
-        left: -80px;
-        opacity: .5;
-        /* z-index: 12; NÃO HÁ NECESSIDADE */
-    }
+    .sign-up-js .content::before {
+        animation: slideout 1.3s;
+        /*MODIFIQUEI DE 3s PARA 1.3s*/
 
-    50% {
-        left: -100px;
-        opacity: .2;
-        /* z-index: 12; NÃO HÁ NECESSIDADE */
-    }
-
-    to {
-        left: -110px;
-        opacity: 0;
-        z-index: -1;
-    }
-}
-
-
-@keyframes deslocamentoDir {
-
-    from {
-        left: 0;
         z-index: 12;
     }
 
-    25% {
-        left: 80px;
-        /* z-index: 12;  NÃO HÁ NECESSIDADE*/
-    }
-
-    50% {
-        left: 100px;
-        /* z-index: 12; NÃO HÁ NECESSIDADE*/
-        /* background-color: yellow;  Exemplo que dei no vídeo*/
-    }
-
-    to {
-        left: 110px;
+    .sign-up-js .second-content .first-column,
+    .sign-up-js .second-content .second-column {
         z-index: -1;
     }
+
+    .sign-up-js .first-content .second-column {
+        z-index: 11;
+    }
+
+    .sign-up-js .first-content .first-column {
+        z-index: 13;
+    }
+
+
+    /* DESLOCAMENTO CONTEÚDO ATRÁS DO CONTENT:BEFORE*/
+    .sign-in-js .first-content .second-column {
+
+        z-index: -1;
+        position: relative;
+        animation: deslocamentoEsq 1.3s;
+        /*MODIFIQUEI DE 3s PARA 1.3s*/
+    }
+
+    .sign-up-js .second-content .second-column {
+        position: relative;
+        z-index: -1;
+        animation: deslocamentoDir 1.3s;
+        /*MODIFIQUEI DE 3s PARA 1.3s*/
+    }
+
+    /*ANIMAÇÃOO CSS PARA O CONTEÚDO*/
+
+    @keyframes deslocamentoEsq {
+
+        from {
+            left: 0;
+            opacity: 1;
+            z-index: 12;
+        }
+
+        25% {
+            left: -80px;
+            opacity: .5;
+            /* z-index: 12; NÃO HÁ NECESSIDADE */
+        }
+
+        50% {
+            left: -100px;
+            opacity: .2;
+            /* z-index: 12; NÃO HÁ NECESSIDADE */
+        }
+
+        to {
+            left: -110px;
+            opacity: 0;
+            z-index: -1;
+        }
+    }
+
+
+    @keyframes deslocamentoDir {
+
+        from {
+            left: 0;
+            z-index: 12;
+        }
+
+        25% {
+            left: 80px;
+            /* z-index: 12;  NÃO HÁ NECESSIDADE*/
+        }
+
+        50% {
+            left: 100px;
+            /* z-index: 12; NÃO HÁ NECESSIDADE*/
+            /* background-color: yellow;  Exemplo que dei no vídeo*/
+        }
+
+        to {
+            left: 110px;
+            z-index: -1;
+        }
+    }
+
+
+    /*ANIMAÇÃO CSS*/
+
+    @keyframes slidein {
+
+        from {
+            left: 0;
+            width: 40%;
+        }
+
+        25% {
+            left: 5%;
+            width: 50%;
+        }
+
+        50% {
+            left: 25%;
+            width: 60%;
+        }
+
+        75% {
+            left: 45%;
+            width: 50%;
+        }
+
+        to {
+            left: 60%;
+            width: 40%;
+        }
+    }
+
+    @keyframes slideout {
+
+        from {
+            left: 60%;
+            width: 40%;
+        }
+
+        25% {
+            left: 45%;
+            width: 50%;
+        }
+
+        50% {
+            left: 25%;
+            width: 60%;
+        }
+
+        75% {
+            left: 5%;
+            width: 50%;
+        }
+
+        to {
+            left: 0;
+            width: 40%;
+        }
+    }
 }
 
-
-/*ANIMAÇÃO CSS*/
-
-@keyframes slidein {
-
-    from {
-        left: 0;
-        width: 40%;
+/* Mobile: um formulário por vez, com o painel verde embaixo para alternar */
+@media screen and (max-width: 768px) {
+    .container {
+        min-height: 100dvh;
+        align-items: flex-start;
     }
 
-    25% {
-        left: 5%;
-        width: 50%;
+    .content {
+        display: none;
+        width: 100%;
+        max-width: 450px;
+        min-height: 0;
+        overflow: hidden;
     }
 
-    50% {
-        left: 25%;
-        width: 60%;
+    .content::before {
+        display: none;
     }
 
-    75% {
-        left: 45%;
-        width: 50%;
+    body:not(.sign-in-js) .first-content,
+    body.sign-in-js .second-content {
+        display: flex;
+        flex-direction: column;
+        position: static;
     }
 
-    to {
-        left: 60%;
-        width: 40%;
-    }
-}
-
-@keyframes slideout {
-
-    from {
-        left: 60%;
-        width: 40%;
+    .content .first-column,
+    .content .second-column {
+        width: 100%;
+        z-index: auto;
     }
 
-    25% {
-        left: 45%;
-        width: 50%;
+    .content .second-column {
+        order: 1;
+        padding: 32px 20px 16px;
     }
 
-    50% {
-        left: 25%;
-        width: 60%;
+    .content .first-column {
+        order: 2;
+        padding: 24px 20px;
+        background-color: #58af9b;
     }
 
-    75% {
-        left: 5%;
-        width: 50%;
+    .form {
+        width: 100%;
+        max-width: 350px;
     }
 
-    to {
-        left: 0;
-        width: 40%;
+    /* 16px evita o zoom automático do iPhone ao focar o campo */
+    .form input {
+        font-size: 16px;
+        min-width: 0;
+    }
+
+    .label-input {
+        margin: 6px 0;
+    }
+
+    .title {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .description {
+        text-align: center;
+    }
+
+    .item-social-media {
+        width: 44px;
+        height: 44px;
+        line-height: 44px;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 260px;
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .password {
+        padding: 6px 0;
     }
 }
