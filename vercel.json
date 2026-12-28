@@ -1,0 +1,9 @@
+{
+    "redirects": [
+        {
+            "source": "/",
+            "destination": "/login/index.html",
+            "permanent": false
+        }
+    ]
+}
