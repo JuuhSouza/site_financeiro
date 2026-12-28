@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<link rel="stylesheet" href="./login.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script type="module" src="./login.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOMA</title>
+</head>
+<body style="visibility: hidden">
+    <main>
+    <div class="box">
+            <div class="forms-wrap">
+                <form id="formLogin" class="entrar-login">
+                    <div class="logo">
+                        <img src="../imgs/logo-SOMA.jpeg" alt="logo SOMA">
+                    </div>
+
+                    <div class="heading">
+                        <h2>Bem-vindo de volta</h2>
+                        <h6>Não tem cadastro ainda?</h6>
+                        <a href="#" class="toggle">Cadastrar</a>
+                    </div>
+
+                    <div class="form-atual">
+                        <div class="input-wrap">
+                            <input type="email" class="input-field" id="email" required>
+                            <label for="email">Email</label>
+                        </div>
+
+                        <div class="input-wrap">
+                            <input type="password" class="input-field" id="senha" required>
+                            <label for="senha">Senha</label>
+                        </div>
+
+                        <input type="submit" value="Entrar" class="entrar-btn">
+                        <p id="mensagem" class="mensagem" role="status"></p>
+
+                        <p class="texto">
+                            Esqueceu sua senha para entrar? 
+                            <a href="#">Recuperar senha</a>
+                            <a href="../cadastro/cadastro.html">Cadastrar</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="carrossel"></div>
+        </div>
+</main>
+    
+</body>
+</html>

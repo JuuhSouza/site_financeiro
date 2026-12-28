@@ -1,5 +1,14 @@
 import { clienteSupabase } from "../conexao/supabase.js";
 
+/* QUEM JÁ ESTÁ LOGADO NÃO FICA NO LOGIN */
+const { data: sessao } = await clienteSupabase.auth.getUser();
+
+if (sessao.user) {
+    window.location.replace("../dashboard/dashboard.html");
+} else {
+    document.body.style.visibility = "visible";
+}
+
 const formCadastro = document.getElementById("formCadastro");
 const mensagem = document.getElementById("mensagem");
 
@@ -35,4 +44,5 @@ formCadastro.addEventListener("submit", async (evento) => {
     } else {
         mensagem.textContent = "Verifique seu e-mail para continuar.";
     }
+    window.location.replace("../dashboard/dashboard.html");
 });
