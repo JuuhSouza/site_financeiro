@@ -1,7 +1,7 @@
 # SOMA 
 ### Gestão Financeira Pessoal e Compartilhada
 
-O SOMA é uma aplicação web de gestão financeira que busca facilitar o controle de receitas, despesas e planejamento financeiro, tanto individualmente quanto em grupo.
+A SOMA é uma aplicação web de gestão financeira que busca facilitar o controle de receitas, despesas e planejamento financeiro, tanto individualmente quanto em grupo.
 
 O projeto tem como objetivo oferecer uma experiência moderna, intuitiva e organizada, ajudando usuários a compreender e administrar melhor suas finanças.
 
