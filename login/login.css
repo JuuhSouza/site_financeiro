@@ -3,7 +3,7 @@
 /* PRÉ-DEFINIÇÕES */
 @font-face {
     font-family: font-titulo;
-    src: url(../font/Exo2-Medium.otf);
+    src: url(font/Exo2-Medium.otf);
 }
 
 :root{
@@ -44,7 +44,7 @@ main{
     position: relative;
     width: 100%;
     max-width: 1080px;
-    height: 540px;
+    height: 640px;
     background-color: var(--superficies);
     border-radius: 2rem;
     box-shadow: 0 60px 40px -30px rgba(0, 0, 0, 0.5);
@@ -55,7 +55,11 @@ main{
     height: 100%;
     width: 45%;
     border-radius: 2rem;
-    padding: 5em;
+    padding: 3em;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    transition: .8s ease-in-out;
 }
 
 .carrossel{
@@ -66,6 +70,7 @@ main{
     top: 0;
     border-radius: 2rem;
     background-color: var(--cards);
+    transition: .8s ease-in-out;
 }
 
 /* PADRÃO LADO ESQUERDO FORM */
@@ -77,7 +82,19 @@ form{
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    transition: opacity .02s .04s;
 }
+
+ form.cadastrar{
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* form.entrar-login{
+    display: none;
+} */
 
 /* LOGO */
 .logo{
@@ -86,7 +103,7 @@ form{
 }
 
 .logo img{
-    margin: 0.3rem;
+    margin: .1rem;
     width: 70%;
 }
 
@@ -189,4 +206,24 @@ label{
 
 .texto a:hover{
     color: var(--destaques);
+}
+
+/* ANIMAÇÃO */
+main.sign-up-mode form.entrar-login{
+    opacity: 0;
+    pointer-events: none;
+}
+
+main.sign-up-mode form.cadastrar{
+    opacity: 1;
+    pointer-events: all;
+}
+
+
+main.sign-up-mode .forms-wrap{
+    left: 55%;
+}
+
+main.sign-up-mode .carrossel{
+    left: 0%;
 }
