@@ -14,7 +14,7 @@
             <div class="forms-wrap">
                 <form id="formLogin" class="entrar-login">
                     <div class="logo">
-                        <img src="../imgs/logo-SOMA.jpeg" alt="logo SOMA">
+                        <img src="../assets/imgs/logo-SOMA.jpeg" alt="logo SOMA">
                     </div>
 
                     <div class="heading">
@@ -40,15 +40,52 @@
                         <p class="texto">
                             Esqueceu sua senha para entrar? 
                             <a href="#">Recuperar senha</a>
-                            <a href="../cadastro/cadastro.html">Cadastrar</a>
+                        </p>
+                    </div>
+                </form>
+
+                <!-- CADASTRO -->
+                <form class="cadastrar" id="formCadastro">
+                    <div class="logo">
+                        <img src="../assets/imgs/logo-SOMA.jpeg" alt="logo SOMA">
+                    </div>
+                
+                    <div class="heading">
+                        <h2> Vamos começar </h2>
+                        <h6>Já tem uma conta?</h6>
+                        <a href="#" class="toggle">Entrar</a>
+                    </div>
+                
+                    <div class="form-atual">
+                        <div class="input-wrap">
+                            <input type="text" minlength="6" class="input-field" id="cadastroNome" required>
+                            <label for="cadastroNome">Nome</label>
+                        </div>
+                
+                        <div class="input-wrap">
+                            <input type="email" class="input-field" id="cadastroEmail" required>
+                            <label for="cadastroEmail">Email</label>
+                        </div>
+                
+                        <div class="input-wrap">
+                            <input type="password" minlength="6" class="input-field" id="cadastroSenha" required>
+                            <label for="cadastroSenha">Senha</label>
+                        </div>
+                
+                        <input type="submit" value="Cadastrar" class="entrar-btn">
+                        <p id="mensagemCadastro" class="mensagem" role="status"></p>
+                
+                        <p class="texto">
+                            Cadastre-se e conheça nossa plataforma!
                         </p>
                     </div>
                 </form>
             </div>
-
+    
             <div class="carrossel"></div>
         </div>
 </main>
     
 </body>
 </html>
+
