@@ -35,6 +35,7 @@ formLogin.addEventListener("submit", async (evento) => {
     window.location.replace("../dashboard/dashboard.html");
 });
 
+/* CADASTRO  */
 const formCadastro = document.getElementById("formCadastro");
 const mensagemCadastro = document.getElementById("mensagemCadastro");
 
