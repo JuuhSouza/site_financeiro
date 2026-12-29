@@ -22,7 +22,6 @@
     font-family: font-titulo;
 }
 
-/* CORPO*/
 body {
     font-family: font-titulo;
     color: white;
@@ -39,7 +38,6 @@ main {
     justify-content: center;
 }
 
-/* FORMATAÇÃO PADRAO FORM */
 .box {
     position: relative;
     width: 100%;
@@ -119,15 +117,17 @@ form.cadastrar {
 }
 
 .heading h6 {
+    margin-bottom: 1rem;
     font-weight: 400;
-    font-size: 0.74rem;
+    font-size: .9rem;
+    letter-spacing: 0.05em;
     display: inline;
 }
 
 .toggle {
     color: var(--secundaria);
     text-decoration: none;
-    font-size: 0.74rem;
+    font-size: .9rem;
     font-weight: 500;
     transition: .3s;
 }
