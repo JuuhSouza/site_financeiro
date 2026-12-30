@@ -95,3 +95,26 @@ toggle_btn.forEach(btn => {
         main.classList.toggle("sign-up-mode");
     })
 })
+
+// ANIMAÇÃO CARROSSEL
+const bullets = document.querySelectorAll(".bullets span");
+const imagens = document.querySelectorAll(".imagem");
+
+function moveSlider(){
+    let index = this.dataset.value;
+
+    let currentImage = document.querySelector(`.img-${index}`);
+    imagens.forEach(img => img.classList.remove("show"));
+    currentImage.classList.add("show");
+
+    const textSlider = document.querySelector(".texto-grupo");
+    textSlider.style.transform = `translateY(${-(index - 1) * 2.2}rem)`;
+
+
+    bullets.forEach(bull => bull.classList.remove("ativo"));
+    this.classList.add("ativo");
+}
+
+bullets.forEach(bullet => {
+    bullet.addEventListener("click", moveSlider);
+});

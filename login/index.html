@@ -1,23 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+<!-- CSS -->
 <link rel="stylesheet" href="./login.css">
+<link rel="stylesheet" href="./responsivo.css">
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<!-- JS -->
 <script type="module" src="./login.js"></script>
+
+<!-- ICONS -->
+ <link rel="shortcut icon" href="/site_financeiro-main/assets/imgs/logo-alternativa-SOMA.png" type="image/x-icon">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SOMA</title>
 </head>
 <body style="visibility: hidden">
+    
     <main>
     <div class="box">
+        <div class="inner-box">
             <div class="forms-wrap">
                 <form id="formLogin" class="entrar-login">
                     <div class="logo">
                         <img src="../assets/imgs/logo-SOMA.jpeg" alt="logo SOMA">
                     </div>
 
-                    <div class="heading">
+                    <div class="cabecalho">
                         <h2>Bem-vindo de volta</h2>
                         <h6>Não tem cadastro ainda?</h6>
                         <a href="#" class="toggle">Cadastrar</a>
@@ -82,7 +92,31 @@
                 </form>
             </div>
     
-            <div class="carrossel"></div>
+            <div class="carrossel">
+                <div class="imagens-wrapper">
+                    <img src="/site_financeiro-main/assets/imgs/carrossel-SOMA-img1.png" alt="" class="imagem img-1 show">
+                    <img src="/site_financeiro-main/assets/imgs/carrossel-SOMA-img2.jpeg" alt="" class="imagem img-2">
+                    <img src="/site_financeiro-main/assets/imgs/logo-alternativa-SOMA.png" alt="" class="imagem img-3">
+                </div>
+
+                <div class="texto-slider">
+                    <div class="texto-wrap">
+                        <div class="texto-grupo">
+                            <h2> Organize seus ganhos e gastos com mais clareza. </h2>
+                            <h2> Compartilhe objetivos e organize suas finanças em grupo. </h2>
+                            <h2> Defina metas, acompanhe seu progresso e transforme seus objetivos em realidade. </h2>
+                        </div>
+                    </div>
+
+                    <div class="bullets">
+                        <span class="ativo" data-value="1"></span>
+                        <span data-value="2"></span>
+                        <span data-value="3"></span>
+                    </div>
+                </div>
+
+        </div>
+        </div>
         </div>
 </main>
     

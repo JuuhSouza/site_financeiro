@@ -31,11 +31,20 @@ main {
     width: 100%;
     min-height: 100vh;
     overflow: hidden;
-    background-color: var(--background);
+    background: linear-gradient(90deg, var(--background), var(--indicadores), var(--secundaria));
     padding: 2em;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.inner-box{
+    position: absolute;
+    width: calc(100% - 4.1rem);
+    height: calc(100% - 4.1rem);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 .box {
@@ -45,7 +54,7 @@ main {
     height: 640px;
     background-color: var(--superficies);
     border-radius: 2rem;
-    box-shadow: 0 60px 40px -30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 60px 40px -30px rgba(0, 0, 0, 0.83);
 }
 
 .forms-wrap {
@@ -57,17 +66,6 @@ main {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
-    transition: .8s ease-in-out;
-}
-
-.carrossel {
-    position: absolute;
-    height: 100%;
-    width: 55%;
-    left: 45%;
-    top: 0;
-    border-radius: 2rem;
-    background-color: var(--cards);
     transition: .8s ease-in-out;
 }
 
@@ -101,22 +99,22 @@ form.cadastrar {
 }
 
 .logo img {
-    margin: .1rem;
-    width: 70%;
+    /* margin: .1rem; */
+    width: 30%;
 }
 
 /* CABEÇALHO LADO ESQUERDO */
-.heading {
+.cabecalho {
     margin-bottom: 3em;
 }
 
-.heading h2 {
+.cabecalho h2 {
     font-size: 2.1rem;
     font-weight: 600;
     color: var(--destaques);
 }
 
-.heading h6 {
+.cabecalho h6 {
     margin-bottom: 1rem;
     font-weight: 400;
     font-size: .9rem;
@@ -226,4 +224,108 @@ main.sign-up-mode .forms-wrap {
 
 main.sign-up-mode .carrossel {
     left: 0%;
+}
+
+/* FORMATAÇÃO CARROSSEL */
+.carrossel {
+    position: absolute;
+    height: 100%;
+    width: 55%;
+    left: 45%;
+    top: 0;
+    border-radius: 2rem;
+    background-color: var(--background);
+    display: grid; 
+    grid-template-rows: auto 1fr;
+    padding-bottom: 2rem;
+    overflow: hidden;
+    transition: .8s ease-in-out;
+}
+
+/* IMAGENS CARROSSEL */
+.imagens-wrapper {
+    width: 60%;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
+    justify-items: center;
+}
+
+.imagem {
+    width: 100%;
+    height: 100%;
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    opacity: 0;
+    transition: opacity .3s, transform .5s;
+}
+
+.img-1{
+    transform: translate(0, -50px);
+}
+
+.img-2{
+    transform: scale(0.4, 0.5);
+}
+
+.img-3{
+    transform: scale(0.3) rotate(-20deg);
+}
+
+.imagem.show{
+    opacity: 1;
+    transform: none;
+}
+
+.bullets{
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+.bullets span{
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #a2e63544;
+    margin: 0 0.25rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.bullets span.ativo{
+    width: 1.1rem;
+    background-color: var(--destaques);
+    border-radius: 1rem;
+}
+
+/* TEXTO CARROSSEL */
+.texto-slider{
+    /* margin-top: 1em; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.texto-wrap{
+    max-height: 2.2rem;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+}
+
+.texto-grupo{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transform: translateY(0);
+    transition: .5s;
+}
+
+.texto-grupo h2{
+    line-height: 2.2rem;
+    font-weight: 600;
+    font-size: 1.2rem;
 }
