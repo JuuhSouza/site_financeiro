@@ -51,7 +51,7 @@ main {
     position: relative;
     width: 100%;
     max-width: 1080px;
-    height: 640px;
+    height: 540px;
     background-color: var(--superficies);
     border-radius: 2rem;
     box-shadow: 0 60px 40px -30px rgba(0, 0, 0, 0.83);
