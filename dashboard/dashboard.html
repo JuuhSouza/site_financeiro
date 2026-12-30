@@ -7,7 +7,7 @@
     <title>Dashboard</title>
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #212b5a 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -15,7 +15,7 @@
         }
 
         .dashboard {
-            background: white;
+            background: #764ba2;
             border-radius: 10px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             padding: 40px;
@@ -25,7 +25,7 @@
         }
 
         h1 {
-            color: #333;
+            color: white;
             margin-bottom: 30px;
         }
 
@@ -44,13 +44,14 @@
         }
     </style>
 </head>
+
 <body style="visibility: hidden">
     <div class="dashboard">
         <h1>Bem-vindo, <span id="userName">...</span>! 👋</h1>
-        <p id="userEmail" style="color: #666; margin: 10px 0;"></p>
+        <p id="userEmail" style="color: white; margin: 10px 0;"></p>
         <button id="botaoSair" class="logout-btn">Sair</button>
-        </div>
-        
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module" src="dashboard.js"></script>
 </body>
